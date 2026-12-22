@@ -2,7 +2,7 @@
     "name": "grip/pakketdienstqls",
     "description": "Pakketdienst QLS API Client",
     "type": "library",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "license": "Apache-2.0",
     "authors": [
         {
@@ -15,5 +15,8 @@
         "psr-4": {
             "Grip\\": "src/"
         }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "*"
     }
 }

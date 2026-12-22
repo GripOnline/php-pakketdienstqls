@@ -14,11 +14,31 @@ $ composer require grip/pakketdienstqls
 Creating a client instance and get available products
 
 ```php
-$client = new \Grip\PakketdienstQls\Client($username, $password);
+$client = \Grip\PakketdienstQls\Client::createWithAccessKey($clientId, $clientSecret);
 
 // determine available products and product combinations
 var_dump($client->getProductsByCompanyId($companyId));
 ```
+
+## Authentication
+
+Create an access key (client ID + client secret) in my.qls.nl: Profile > API access.
+The client exchanges it for an access token, which is valid for a limited time, and
+renews that token when needed. An `AuthenticationException` is thrown if QLS does
+not accept the access key.
+
+By default a token is only reused by the same client instance. Pass an
+implementation of `TokenStorage` to share it between processes:
+
+```php
+$client = \Grip\PakketdienstQls\Client::createWithAccessKey($clientId, $clientSecret, $tokenStorage);
+```
+
+Basic auth (`new \Grip\PakketdienstQls\Client($username, $password)`) still works,
+but QLS ends support for it on February 1st 2027.
+
+## Examples
+
 Creating a shipment
 
 ```php
@@ -88,6 +108,10 @@ $client->createWebhook($companyId, 'https://example.com/webhook', $webhookType);
 ```
 
 # History
+
+v1.2.0
+
+- added support for access keys (OAuth client credentials) using Client::createWithAccessKey()
 
 v1.1.0
 
